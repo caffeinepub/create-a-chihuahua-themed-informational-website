@@ -1,0 +1,264 @@
+{
+  "kind": "build_request",
+  "title": "Implement “The Great North American Chi‑Venture” exploration game (map travel, look-around, scavenging, survival meters)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-21",
+      "text": "Replace the current informational single-page Chihuahua website experience with a game-first single-page experience titled “The Great North American Chi‑Venture”, using the user’s provided North America-only concept (USA/Canada/Mexico) and showing clear in-game instructions plus a primary call-to-action to start playing.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a text-based or 2D graphical exploration game where the player plays as a Chihuahua... across North America (USA, Canada, Mexico)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The default above-the-fold content is game-focused (title + short premise + Start/Continue button), not breed-care informational content.",
+        "The game experience is playable end-to-end without requiring backend calls.",
+        "User-facing game title text exactly uses: “The Great North American Chi‑Venture”."
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "text": "Update the top navigation (TopNav) and page section structure to match the game layout, including smooth-scrolling anchors and a responsive mobile menu. Include nav items appropriate for the game such as: Play, How to Play, Locations (Map), Inventory, and Codex (Items & NPCs).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Implement the \"Paw-sitioning\" navigation system: stylized North America map with region selection..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Top navigation links scroll smoothly to the corresponding on-page sections.",
+        "Mobile menu opens/closes correctly and closes after selecting a nav item.",
+        "No informational-only nav items remain (e.g., Care/Training/Health/Fun Facts/Resources) in the primary navigation."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Implement the “Paw-sitioning” navigation system in the Play section: a stylized North America map UI that lets the player select a destination from the five specified pet-friendly hotspots (Central Park NYC; Banff National Park; Parque México; Carmel Beach; Key West).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Map: A stylized map of North America. Players select a region...",
+          "Locations (North American Pet-Friendly Hotspots): Central Park... Banff... Parque México... Carmel Beach... Key West..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The player can choose exactly the five provided locations from a map-like selector (no non-North-America locations).",
+        "Selecting a location updates the current location state and shows its scene + location name.",
+        "Each location displays its provided ‘Hidden Collectible’ as a possible find in gameplay."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Implement a Street View-like “look around” scene for the current location using a 2D panoramic/scene viewer with 360° panning controls (mouse/touch drag + keyboard), presented from a first-person “ankle-biting” Chihuahua perspective.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "View: First-person \"ankle-biting\" perspective. The player can pan 360 degrees to investigate the scene."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The scene can be panned horizontally via drag on desktop and touch drag on mobile.",
+        "Keyboard controls are supported for panning (e.g., left/right arrows) and are documented in How to Play.",
+        "The scene includes descriptive alt text and does not rely on external Street View/Maps services."
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Add the scavenging & inventory loop: provide actions “Sniff”, “Dig”, and “Beg” that generate a turn result describing what was found at the current location and allow collecting items into a “Doggy Bag” inventory UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Search: Describes the environment. Use keywords like \"Sniff,\" \"Dig,\" or \"Beg.\"",
+          "Collect: Finding items adds them to the inventory."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The UI shows three primary action buttons: Sniff, Dig, Beg.",
+        "After an action, a turn log/message area shows a descriptive result text for that turn.",
+        "If a collectible is found, the player can add it to the Doggy Bag and it appears in an inventory list with quantity and/or unique status.",
+        "The inventory persists for the current session (page state) and can be cleared by a Restart/New Game action."
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Implement survival systems: Energy and Hydration meters that decrease with travel and actions, and can be restored by safe foods and water sources. Show a clear “too tired/dehydrated” failure state and a way to restart.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Energy Meter: Decreases with travel and digging.",
+          "Hydration: Must find dog bowls or fresh water fountains.",
+          "Safe Foods (Restores Energy)... Ice Cubes (Found in warm climates for hydration)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Energy and Hydration are always visible during gameplay (e.g., HUD cards/bars).",
+        "Traveling to a new location reduces Energy and/or Hydration; taking actions reduces Energy and/or Hydration.",
+        "Using a safe restorative item increases the appropriate meter(s).",
+        "When Energy or Hydration hits zero, gameplay disables further actions and shows a clear restart option."
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "Define and implement the item database with strict safe-vs-toxic rules exactly using the provided lists. Toxic/danger items must trigger a “Leave It!” warning and apply an energy penalty (and must not be added to inventory as consumable food).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Item Database (Strict Veterinary Safety Rules):",
+          "Toxic/Danger Items (Triggers \"Leave It!\" warning and energy penalty): Xylitol... Chocolate Bars... Cooked Bones... Coffee/Caffeine... Macadamia Nuts."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Safe foods available in the game: Plain Pumpkin, Green Beans, Plain Cooked Salmon, Sweet Potato, Ice Cubes.",
+        "Danger items available in the game: Xylitol (Gum/Candy), Chocolate Bars, Cooked Bones, Coffee/Caffeine, Macadamia Nuts.",
+        "When a danger item is encountered, the UI clearly displays “Leave It!” and applies an Energy penalty.",
+        "Danger items are not treated as restorative consumables and are not added as usable food items in inventory."
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "text": "Implement NPC encounters as turn outcomes: The Tourist (may drop plain popcorn as a safe find), The Mean Squirrel (chase attempt can drain energy if you miss), and The Vet (rare, restores full health).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "NPC Encounters: The Tourist... The Mean Squirrel... The Vet..."
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least three distinct encounter types exist matching the provided NPCs and their effects.",
+        "Tourist encounter can result in obtaining plain popcorn as a safe item.",
+        "Mean Squirrel encounter can reduce Energy if the player chooses/attempts a chase and fails (or as a defined miss outcome).",
+        "Vet encounter restores Energy and Hydration to full."
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "text": "Add a “Locations / Look & Feel” (How to Play or Codex) section that describes the five specified locations with the provided visual cues and hidden collectible for each, in clear English as part of the in-app game guide.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Flesh out the \"Look and Feel\" for the locations above."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each of the five locations has a short, readable description reflecting the provided visuals and includes its Hidden Collectible name.",
+        "Copy is clearly separated per location and accessible (readable contrast, semantic headings)."
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "text": "Include an in-app, text-based example turn for Banff that demonstrates: arriving at Banff, looking around, finding a safe snack, and avoiding a danger item. The example must be viewable from the How to Play section (or a tutorial modal) in English.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a text-based example of a turn where the player arrives at Banff, looks around, finds a safe snack, and avoids a danger item."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Banff example turn explicitly includes: arriving at Banff, a look-around action, one safe snack found, and one danger item avoided with a “Leave It!” style warning.",
+        "The example is accessible from the UI without needing to play randomly until it appears (i.e., it’s in How to Play / Tutorial)."
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "text": "Update SEO/document metadata (frontend/index.html) and on-page primary heading to match the new game experience (title + description mentioning a Chihuahua exploration adventure across North American pet-friendly locations). Maintain a single H1 and semantic heading order.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create... exploration game... across North America (USA, Canada, Mexico)."
+        ]
+      },
+      "acceptanceCriteria": [
+        "Document <title> and meta description no longer describe an informational Chihuahua guide and instead describe the game.",
+        "Open Graph title/description are updated to match the game.",
+        "The page contains exactly one H1, and subsequent headings follow a logical order."
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "text": "Ensure accessibility for the game UI: keyboard-operable navigation, keyboard-operable look-around controls, focus-visible states, and descriptive alt text for all location/map imagery.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "The player can pan 360 degrees to investigate the scene."
+        ]
+      },
+      "acceptanceCriteria": [
+        "All core gameplay actions (travel, sniff/dig/beg, collect/use item, restart) are reachable and usable via keyboard.",
+        "The look-around scene can be controlled via keyboard and provides instructions in How to Play.",
+        "All non-decorative images include descriptive alt text."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not edit files under frontend/src/components/ui (compose them instead).",
+    "Do not edit frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx.",
+    "Backend must remain a single Motoko actor (backend/main.mo).",
+    "Do not integrate external Street View/Google Maps or any third-party map/location API; represent locations with generated static 2D art and text only.",
+    "Use English for all user-facing text."
+  ],
+  "nonGoals": [
+    "Implementing real-world Street View imagery, geolocation, or map tiles from external providers.",
+    "Multiplayer, real-time features, or chat.",
+    "Leaderboard or score submission/persistence (not requested in the provided prompt).",
+    "Adding locations outside North America (USA/Canada/Mexico)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Stylized illustrated map of North America with a playful adventure aesthetic (na-map.dim_1600x900.png)",
+      "Panoramic scene illustration: Central Park off-leash area with skyline, grass, squirrels (scene-central-park.dim_2400x800.png)",
+      "Panoramic scene illustration: Banff mountains, turquoise lake, pine trees, rocky path, snow-capped peaks (scene-banff.dim_2400x800.png)",
+      "Panoramic scene illustration: Parque México art deco paths, fountains, many dogs (scene-parque-mexico.dim_2400x800.png)",
+      "Panoramic scene illustration: Carmel Beach white sand, cypress trees, ocean waves (scene-carmel-beach.dim_2400x800.png)",
+      "Panoramic scene illustration: Key West palms, colorful buildings, roaming chickens (scene-key-west.dim_2400x800.png)",
+      "Small item icon set, simple illustrated style: pumpkin (item-pumpkin.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: green beans (item-green-beans.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: cooked salmon (item-salmon.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: sweet potato (item-sweet-potato.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: ice cubes (item-ice-cubes.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: gum/candy pack (item-xylitol.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: chocolate bar (item-chocolate.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: cooked bone (item-cooked-bone.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: coffee cup (item-coffee.dim_256x256.png)",
+      "Small item icon set, simple illustrated style: macadamia nuts (item-macadamia.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

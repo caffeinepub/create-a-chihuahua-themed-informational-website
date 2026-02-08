@@ -1,0 +1,304 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Shift project direction to a Chihuahua-themed exploration game concept: \"The Great North American Chi-Venture\" (text-based or 2D), featuring North American pet-friendly locations, Street View-like exploration, scavenging/inventory, and survival meters (energy/hydration).",
+  "architectural_notes": [
+    "Game content constraint: locations and theming are strictly North America (USA/Canada/Mexico) with a Street View-like exploration feel.",
+    "Gameplay rule constraint: enforce veterinary safety rules via explicit safe vs toxic items (toxic items trigger warning + penalty)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Stylized illustrated map of North America with a playful adventure aesthetic (na-map.dim_1600x900.png)\n- Panoramic scene illustration: Central Park off-leash area with skyline, grass, squirrels (scene-central-park.dim_2400x800.png)\n- Panoramic scene illustration: Banff mountains, turquoise lake, pine trees, rocky path, snow-capped peaks (scene-banff.dim_2400x800.png)\n- Panoramic scene illustration: Parque México art deco paths, fountains, many dogs (scene-parque-mexico.dim_2400x800.png)\n- Panoramic scene illustration: Carmel Beach white sand, cypress trees, ocean waves (scene-carmel-beach.dim_2400x800.png)\n- Panoramic scene illustration: Key West palms, colorful buildings, roaming chickens (scene-key-west.dim_2400x800.png)\n- Small item icon set, simple illustrated style: pumpkin (item-pumpkin.dim_256x256.png)\n- Small item icon set, simple illustrated style: green beans (item-green-beans.dim_256x256.png)\n- Small item icon set, simple illustrated style: cooked salmon (item-salmon.dim_256x256.png)\n- Small item icon set, simple illustrated style: sweet potato (item-sweet-potato.dim_256x256.png)\n- Small item icon set, simple illustrated style: ice cubes (item-ice-cubes.dim_256x256.png)\n- Small item icon set, simple illustrated style: gum/candy pack (item-xylitol.dim_256x256.png)\n- Small item icon set, simple illustrated style: chocolate bar (item-chocolate.dim_256x256.png)\n- Small item icon set, simple illustrated style: cooked bone (item-cooked-bone.dim_256x256.png)\n- Small item icon set, simple illustrated style: coffee cup (item-coffee.dim_256x256.png)\n- Small item icon set, simple illustrated style: macadamia nuts (item-macadamia.dim_256x256.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-responsive-single-page-informational-website-about-chihuahuas-with-clear-section-based-navigation-e-g-top-nav-links-that-scroll-to-sections-and-well-structured-content",
+      "title": "Build a responsive, single-page informational website about chihuahuas with clear section-based navigation (e.g., top nav links that scroll to sections) and well-structured content.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-the-following-content-sections-with-concise-readable-copy-hero-intro-breed-overview-size-temperament-lifespan-care-guide-grooming-exercise-feeding-training-socialization-tips-health-vet-considerations-fun-facts-faq-references-resources-section-non-clickbait-general-sources",
+      "title": "Include the following content sections with concise, readable copy: Hero/intro; Breed overview (size, temperament, lifespan); Care guide (grooming, exercise, feeding); Training & socialization tips; Health & vet considerations; Fun facts; FAQ; References/resources section (non-clickbait, general sources).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-visual-theme-for-the-chihuahua-website-and-apply-it-consistently-across-typography-spacing-color-palette-and-components-use-a-warm-playful-style-avoid-a-blue-purple-dominant-palette",
+      "title": "Create a coherent visual theme for the chihuahua website and apply it consistently across typography, spacing, color palette, and components. Use a warm, playful style (avoid a blue/purple-dominant palette).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-image-driven-gallery-section-that-displays-a-grid-of-chihuahua-themed-visuals-using-generated-static-assets-with-optional-captions-and-a-simple-click-to-view-larger-preview-modal-lightbox-style",
+      "title": "Add an image-driven gallery section that displays a grid of chihuahua-themed visuals (using generated static assets) with optional captions and a simple click-to-view larger preview (modal/lightbox-style).",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-the-required-images-as-static-assets-under-frontend-public-assets-generated-and-render-them-in-the-hero-and-gallery-sections-without-routing-images-through-the-backend",
+      "title": "Generate and include the required images as static assets under frontend/public/assets/generated, and render them in the hero and gallery sections without routing images through the backend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-basic-accessibility-and-seo-friendly-structure-semantic-headings-in-order-single-h1-descriptive-alt-text-for-images-keyboard-accessible-navigation-and-modal-and-a-sensible-document-title-metadata",
+      "title": "Ensure basic accessibility and SEO-friendly structure: semantic headings in order (single H1), descriptive alt text for images, keyboard-accessible navigation and modal, and a sensible document title/metadata.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-primarily-informational-single-page-experience-with-a-chihuahua-themed-interactive-browser-game-as-the-main-focus-of-the-app-including-clear-in-game-instructions-and-a-primary-call-to-action-to-start-playing",
+      "title": "Replace the current primarily informational single-page experience with a chihuahua-themed interactive browser game as the main focus of the app, including clear in-game instructions and a primary call-to-action to start playing.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-core-game-loop-and-controls-for-a-simple-skill-based-chihuahua-mini-game-single-player-that-runs-entirely-in-the-browser-including-start-restart-scoring-rules-increasing-difficulty-over-time-and-keyboard-accessible-controls",
+      "title": "Implement the core game loop and controls for a simple, skill-based chihuahua mini-game (single-player) that runs entirely in the browser, including: start/restart, scoring rules, increasing difficulty over time, and keyboard-accessible controls.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-navigation-and-page-structure-to-support-the-game-first-layout-e-g-nav-items-like-play-how-to-play-leaderboard-gallery-about-while-keeping-smooth-scrolling-and-responsive-mobile-behavior",
+      "title": "Update the site navigation and page structure to support the game-first layout (e.g., nav items like Play, How to Play, Leaderboard, Gallery/About), while keeping smooth scrolling and responsive mobile behavior.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-leaderboard-feature-that-allows-players-to-submit-a-completed-run-score-and-view-top-scores-using-the-internet-computer-backend-canister-for-persistence",
+      "title": "Add a leaderboard feature that allows players to submit a completed-run score and view top scores, using the Internet Computer backend canister for persistence.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-seo-metadata-and-the-hero-intro-copy-to-match-the-game-experience-document-title-description-and-on-page-hero-text-while-maintaining-basic-accessibility-single-h1-semantic-headings-descriptive-alt-text-and-keyboard-accessibility",
+      "title": "Update SEO metadata and the hero/intro copy to match the game experience (document title, description, and on-page hero text), while maintaining basic accessibility (single H1, semantic headings, descriptive alt text, and keyboard accessibility).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-remove-the-game-first-experience-from-the-homepage-by-deleting-the-play-how-to-play-and-leaderboard-sections-from-the-main-page-layout-so-the-app-returns-to-an-informational-single-page-chihuahua-website",
+      "title": "Remove the game-first experience from the homepage by deleting the Play, How to Play, and Leaderboard sections from the main page layout so the app returns to an informational single-page Chihuahua website.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-top-navigation-to-match-the-original-informational-single-page-structure-remove-game-related-nav-items-and-ensure-all-nav-links-smoothly-scroll-to-the-corresponding-informational-sections",
+      "title": "Update the top navigation to match the original informational single-page structure (remove game-related nav items) and ensure all nav links smoothly scroll to the corresponding informational sections.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-hero-content-so-it-introduces-the-chihuahua-informational-website-not-the-game-including-updating-the-hero-title-description-text-cta-label-and-cta-scroll-target-to-point-to-the-first-informational-section",
+      "title": "Replace the Hero content so it introduces the Chihuahua informational website (not the game), including updating the hero title, description text, CTA label, and CTA scroll target to point to the first informational section.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-restore-the-original-informational-content-sections-and-ensure-they-are-present-as-distinct-sections-on-the-page-breed-overview-size-temperament-lifespan-care-guide-grooming-exercise-feeding-training-socialization-tips-health-vet-considerations-fun-facts-faq-and-references-resources-plus-the-existing-gallery-section",
+      "title": "Restore the original informational content sections and ensure they are present as distinct sections on the page: Breed overview (size, temperament, lifespan), Care guide (grooming, exercise, feeding), Training & socialization tips, Health & vet considerations, Fun facts, FAQ, and References/resources, plus the existing Gallery section.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-seo-metadata-to-match-the-informational-chihuahua-website-not-the-game-by-changing-the-document-title-and-description-including-open-graph-twitter-fields-accordingly",
+      "title": "Update SEO metadata to match the informational Chihuahua website (not the game) by changing the document title and description (including Open Graph/Twitter fields) accordingly.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-clean-up-unused-frontend-game-leaderboard-data-fetching-and-ui-code-paths-that-are-no-longer-needed-after-the-revert-e-g-remove-unused-react-query-usage-related-to-leaderboard-if-it-is-no-longer-used",
+      "title": "Clean up unused frontend game/leaderboard data-fetching and UI code paths that are no longer needed after the revert (e.g., remove unused React Query usage related to leaderboard if it is no longer used).",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-basic-accessibility-and-structure-remain-correct-for-the-reverted-informational-site-single-h1-headings-in-order-descriptive-image-alt-text-and-keyboard-accessibility-for-navigation-and-the-gallery-lightbox-modal",
+      "title": "Ensure basic accessibility and structure remain correct for the reverted informational site: single H1, headings in order, descriptive image alt text, and keyboard accessibility for navigation and the gallery lightbox modal.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-informational-single-page-chihuahua-website-experience-with-a-game-first-single-page-experience-titled-the-great-north-american-chi-venture-using-the-user-s-provided-north-america-only-concept-usa-canada-mexico-and-showing-clear-in-game-instructions-plus-a-primary-call-to-action-to-start-playing",
+      "title": "Replace the current informational single-page Chihuahua website experience with a game-first single-page experience titled “The Great North American Chi‑Venture”, using the user’s provided North America-only concept (USA/Canada/Mexico) and showing clear in-game instructions plus a primary call-to-action to start playing.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-top-navigation-topnav-and-page-section-structure-to-match-the-game-layout-including-smooth-scrolling-anchors-and-a-responsive-mobile-menu-include-nav-items-appropriate-for-the-game-such-as-play-how-to-play-locations-map-inventory-and-codex-items-npcs",
+      "title": "Update the top navigation (TopNav) and page section structure to match the game layout, including smooth-scrolling anchors and a responsive mobile menu. Include nav items appropriate for the game such as: Play, How to Play, Locations (Map), Inventory, and Codex (Items & NPCs).",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-paw-sitioning-navigation-system-in-the-play-section-a-stylized-north-america-map-ui-that-lets-the-player-select-a-destination-from-the-five-specified-pet-friendly-hotspots-central-park-nyc-banff-national-park-parque-m-xico-carmel-beach-key-west",
+      "title": "Implement the “Paw-sitioning” navigation system in the Play section: a stylized North America map UI that lets the player select a destination from the five specified pet-friendly hotspots (Central Park NYC; Banff National Park; Parque México; Carmel Beach; Key West).",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-street-view-like-look-around-scene-for-the-current-location-using-a-2d-panoramic-scene-viewer-with-360-panning-controls-mouse-touch-drag-keyboard-presented-from-a-first-person-ankle-biting-chihuahua-perspective",
+      "title": "Implement a Street View-like “look around” scene for the current location using a 2D panoramic/scene viewer with 360° panning controls (mouse/touch drag + keyboard), presented from a first-person “ankle-biting” Chihuahua perspective.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-scavenging-inventory-loop-provide-actions-sniff-dig-and-beg-that-generate-a-turn-result-describing-what-was-found-at-the-current-location-and-allow-collecting-items-into-a-doggy-bag-inventory-ui",
+      "title": "Add the scavenging & inventory loop: provide actions “Sniff”, “Dig”, and “Beg” that generate a turn result describing what was found at the current location and allow collecting items into a “Doggy Bag” inventory UI.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-survival-systems-energy-and-hydration-meters-that-decrease-with-travel-and-actions-and-can-be-restored-by-safe-foods-and-water-sources-show-a-clear-too-tired-dehydrated-failure-state-and-a-way-to-restart",
+      "title": "Implement survival systems: Energy and Hydration meters that decrease with travel and actions, and can be restored by safe foods and water sources. Show a clear “too tired/dehydrated” failure state and a way to restart.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-implement-the-item-database-with-strict-safe-vs-toxic-rules-exactly-using-the-provided-lists-toxic-danger-items-must-trigger-a-leave-it-warning-and-apply-an-energy-penalty-and-must-not-be-added-to-inventory-as-consumable-food",
+      "title": "Define and implement the item database with strict safe-vs-toxic rules exactly using the provided lists. Toxic/danger items must trigger a “Leave It!” warning and apply an energy penalty (and must not be added to inventory as consumable food).",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-npc-encounters-as-turn-outcomes-the-tourist-may-drop-plain-popcorn-as-a-safe-find-the-mean-squirrel-chase-attempt-can-drain-energy-if-you-miss-and-the-vet-rare-restores-full-health",
+      "title": "Implement NPC encounters as turn outcomes: The Tourist (may drop plain popcorn as a safe find), The Mean Squirrel (chase attempt can drain energy if you miss), and The Vet (rare, restores full health).",
+      "reqIds": [
+        "REQ-28"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-locations-look-feel-how-to-play-or-codex-section-that-describes-the-five-specified-locations-with-the-provided-visual-cues-and-hidden-collectible-for-each-in-clear-english-as-part-of-the-in-app-game-guide",
+      "title": "Add a “Locations / Look & Feel” (How to Play or Codex) section that describes the five specified locations with the provided visual cues and hidden collectible for each, in clear English as part of the in-app game guide.",
+      "reqIds": [
+        "REQ-29"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-include-an-in-app-text-based-example-turn-for-banff-that-demonstrates-arriving-at-banff-looking-around-finding-a-safe-snack-and-avoiding-a-danger-item-the-example-must-be-viewable-from-the-how-to-play-section-or-a-tutorial-modal-in-english",
+      "title": "Include an in-app, text-based example turn for Banff that demonstrates: arriving at Banff, looking around, finding a safe snack, and avoiding a danger item. The example must be viewable from the How to Play section (or a tutorial modal) in English.",
+      "reqIds": [
+        "REQ-30"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-seo-document-metadata-frontend-index-html-and-on-page-primary-heading-to-match-the-new-game-experience-title-description-mentioning-a-chihuahua-exploration-adventure-across-north-american-pet-friendly-locations-maintain-a-single-h1-and-semantic-heading-order",
+      "title": "Update SEO/document metadata (frontend/index.html) and on-page primary heading to match the new game experience (title + description mentioning a Chihuahua exploration adventure across North American pet-friendly locations). Maintain a single H1 and semantic heading order.",
+      "reqIds": [
+        "REQ-31"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-accessibility-for-the-game-ui-keyboard-operable-navigation-keyboard-operable-look-around-controls-focus-visible-states-and-descriptive-alt-text-for-all-location-map-imagery",
+      "title": "Ensure accessibility for the game UI: keyboard-operable navigation, keyboard-operable look-around controls, focus-visible states, and descriptive alt text for all location/map imagery.",
+      "reqIds": [
+        "REQ-32"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website about chihuahuas",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Remove leaderboard/game backend functionality so the backend no longer exposes game/leaderboard-specific APIs and no longer maintains leaderboard-related state.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Create \"The Great North American Chi-Venture\" as a text-based or 2D exploration game where the player is a Chihuahua, focused on North American real-world pet-friendly locations.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement the \"Paw-sitioning\" navigation system: stylized North America map with region selection and a Street View-like 360° look-around exploration perspective.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add scavenging + inventory loop: Doggy Bag inventory, environment searching via actions like Sniff/Dig/Beg, and collectible souvenir items per location.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Add survival systems: Energy meter and Hydration that decrease with travel/actions and can be restored via safe items/water sources.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Define core content for locations/items/NPCs: include Central Park, Banff, Parque México, Carmel Beach, Key West; safe vs toxic item database (vet safety rules); NPC encounters (Tourist, Mean Squirrel, Vet); and a sample turn at Banff showing safe snack + avoiding danger item.",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "2d",
+  "projectName": "The Great North American Chi-Venture",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

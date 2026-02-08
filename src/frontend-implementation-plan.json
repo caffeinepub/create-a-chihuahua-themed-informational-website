@@ -1,0 +1,421 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "The Great North American Chi‑Venture (frontend-only single-page exploration game)",
+  "requirements": [
+    {
+      "id": "REQ-21",
+      "summary": "Replace the informational site with a game-first single-page experience titled “The Great North American Chi‑Venture” including clear instructions and a Start/Continue call-to-action; fully playable without backend calls.",
+      "acceptanceCriteria": [
+        "The default above-the-fold content is game-focused (title + short premise + Start/Continue button), not breed-care informational content.",
+        "The game experience is playable end-to-end without requiring backend calls.",
+        "User-facing game title text exactly uses: “The Great North American Chi‑Venture”."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace the current informational sections with game-focused sections (Play, How to Play, Locations (Map), Inventory, Codex) and wire the new game components so the full loop is playable without backend calls."
+        },
+        {
+          "path": "frontend/src/components/GameHero.tsx",
+          "operation": "create",
+          "description": "Create a game-first hero section with the exact H1 title “The Great North American Chi‑Venture”, short premise/instructions, and primary Start/Continue + Restart/New Game CTAs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/useGameState.ts",
+          "operation": "create",
+          "description": "Create a frontend-only game state hook/reducer (location, meters, inventory, turn log, game-over state, restart) to power an end-to-end playable experience without backend calls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-22",
+      "summary": "Update TopNav and section structure to match the game layout with smooth-scrolling anchors and a responsive mobile menu for: Play, How to Play, Locations (Map), Inventory, Codex.",
+      "acceptanceCriteria": [
+        "Top navigation links scroll smoothly to the corresponding on-page sections.",
+        "Mobile menu opens/closes correctly and closes after selecting a nav item.",
+        "No informational-only nav items remain (e.g., Care/Training/Health/Fun Facts/Resources) in the primary navigation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TopNav.tsx",
+          "operation": "modify",
+          "description": "Update nav items to: Play, How to Play, Locations (Map), Inventory, Codex; keep existing smooth-scroll behavior and ensure the mobile menu closes after selection; update branding text to match the game."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure each required section exists on-page with matching anchor IDs used by TopNav (no orphaned nav links), and remove legacy informational sections from the primary flow."
+        }
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "summary": "Implement the “Paw-sitioning” map-like selector to travel between exactly five North America pet-friendly hotspots, updating current location and showing its scene and hidden collectible.",
+      "acceptanceCriteria": [
+        "The player can choose exactly the five provided locations from a map-like selector (no non-North-America locations).",
+        "Selecting a location updates the current location state and shows its scene + location name.",
+        "Each location displays its provided ‘Hidden Collectible’ as a possible find in gameplay."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/MapSelector.tsx",
+          "operation": "create",
+          "description": "Create a stylized North America map selector using the required generated map image; render exactly five selectable hotspots (Central Park NYC; Banff National Park; Parque México; Carmel Beach; Key West) and call into game state to travel. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/locations.ts",
+          "operation": "create",
+          "description": "Define the canonical list of exactly five locations with display name, scene asset reference, visual-cue copy, and each location’s Hidden Collectible (for gameplay discovery and Codex/guide reuse)."
+        },
+        {
+          "path": "frontend/public/assets/generated/na-map.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the required generated asset to the app’s static public assets so the map selector can render it."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire MapSelector into the Play and/or Locations (Map) section so selecting a location updates the current location and immediately reflects in the scene and HUD."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Add a Street View-like 2D panoramic scene viewer with 360° panning controls (drag/touch + keyboard) from a first-person Chihuahua perspective, using only static art (no external services).",
+      "acceptanceCriteria": [
+        "The scene can be panned horizontally via drag on desktop and touch drag on mobile.",
+        "Keyboard controls are supported for panning (e.g., left/right arrows) and are documented in How to Play.",
+        "The scene includes descriptive alt text and does not rely on external Street View/Maps services."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SceneViewer.tsx",
+          "operation": "create",
+          "description": "Implement a 2D panoramic scene viewer that pans a wide image horizontally via mouse drag, touch drag, and keyboard (left/right). Include descriptive alt text per location and ensure no third-party map/Street View usage. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/HowToPlay.tsx",
+          "operation": "create",
+          "description": "Create a How to Play section that documents scene panning controls (drag/touch and keyboard), plus the core loop (travel → look around → actions → collect/use items → manage meters). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/scene-central-park.dim_2400x800.png",
+          "operation": "create",
+          "description": "Add the required generated panoramic scene asset for Central Park to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/scene-banff.dim_2400x800.png",
+          "operation": "create",
+          "description": "Add the required generated panoramic scene asset for Banff to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/scene-parque-mexico.dim_2400x800.png",
+          "operation": "create",
+          "description": "Add the required generated panoramic scene asset for Parque México to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/scene-carmel-beach.dim_2400x800.png",
+          "operation": "create",
+          "description": "Add the required generated panoramic scene asset for Carmel Beach to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/scene-key-west.dim_2400x800.png",
+          "operation": "create",
+          "description": "Add the required generated panoramic scene asset for Key West to public assets."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire SceneViewer into the Play section so it always reflects the current location’s scene and name."
+        }
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "summary": "Add the scavenging & inventory loop with actions Sniff, Dig, Beg that produce turn results and allow collecting found items into a “Doggy Bag” inventory that persists in session state and resets on Restart/New Game.",
+      "acceptanceCriteria": [
+        "The UI shows three primary action buttons: Sniff, Dig, Beg.",
+        "After an action, a turn log/message area shows a descriptive result text for that turn.",
+        "If a collectible is found, the player can add it to the Doggy Bag and it appears in an inventory list with quantity and/or unique status.",
+        "The inventory persists for the current session (page state) and can be cleared by a Restart/New Game action."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ActionPanel.tsx",
+          "operation": "create",
+          "description": "Create the primary gameplay action UI with three prominent buttons (Sniff, Dig, Beg) and wire them to the game state to produce a per-turn result message. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/TurnLog.tsx",
+          "operation": "create",
+          "description": "Create a turn log/message area that records descriptive per-turn results (travel, look-around, actions, encounters, warnings) in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/InventoryPanel.tsx",
+          "operation": "create",
+          "description": "Create the “Doggy Bag” inventory UI showing items with quantity/unique status, and controls to collect a found item and to restart/clear the session state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/useGameState.ts",
+          "operation": "modify",
+          "description": "Extend game state to support action results, pending finds, collecting into inventory, and restart/new game behavior (clears inventory and turn log)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ActionPanel, TurnLog, and InventoryPanel into the Play/Inventory sections so the loop is usable without backend calls."
+        }
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "summary": "Implement survival systems with always-visible Energy and Hydration meters that decrease with travel/actions, can be restored by safe items/water sources, and show a clear failure state with restart.",
+      "acceptanceCriteria": [
+        "Energy and Hydration are always visible during gameplay (e.g., HUD cards/bars).",
+        "Traveling to a new location reduces Energy and/or Hydration; taking actions reduces Energy and/or Hydration.",
+        "Using a safe restorative item increases the appropriate meter(s).",
+        "When Energy or Hydration hits zero, gameplay disables further actions and shows a clear restart option."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GameHUD.tsx",
+          "operation": "create",
+          "description": "Create an always-visible gameplay HUD displaying Energy and Hydration meters/bars and current location; ensure it remains visible while interacting with the Play section. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/GameOverPanel.tsx",
+          "operation": "create",
+          "description": "Create a clear failure state UI shown when Energy or Hydration reaches zero that disables gameplay actions and offers Restart/New Game. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/useGameState.ts",
+          "operation": "modify",
+          "description": "Add meter decrease rules for travel and actions, restoration rules from restorative items/water sources, and enforce the game-over state that disables further actions until restart."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire GameHUD and GameOverPanel into the Play section so meters are always visible and failure state is clearly presented with restart."
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Define the item database with strict safe-vs-toxic rules using the provided lists; danger items trigger “Leave It!” and an Energy penalty and are not added as restorative consumables.",
+      "acceptanceCriteria": [
+        "Safe foods available in the game: Plain Pumpkin, Green Beans, Plain Cooked Salmon, Sweet Potato, Ice Cubes.",
+        "Danger items available in the game: Xylitol (Gum/Candy), Chocolate Bars, Cooked Bones, Coffee/Caffeine, Macadamia Nuts.",
+        "When a danger item is encountered, the UI clearly displays “Leave It!” and applies an Energy penalty.",
+        "Danger items are not treated as restorative consumables and are not added as usable food items in inventory."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/game/items.ts",
+          "operation": "create",
+          "description": "Implement the item database including the exact required safe foods and danger items, with metadata indicating restorative effects vs danger penalties and whether an item is usable/consumable."
+        },
+        {
+          "path": "frontend/src/game/useGameState.ts",
+          "operation": "modify",
+          "description": "Apply strict item rules during turn generation: danger items must trigger a “Leave It!” warning + Energy penalty and must not become usable restorative inventory consumables."
+        },
+        {
+          "path": "frontend/src/components/ItemCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable item display component used by inventory, codex, and turn results, including a prominent “Leave It!” presentation for danger items. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-pumpkin.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for pumpkin to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-green-beans.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for green beans to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-salmon.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for cooked salmon to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-sweet-potato.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for sweet potato to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-ice-cubes.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for ice cubes to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-xylitol.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for xylitol (gum/candy) to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-chocolate.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for chocolate bar to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-cooked-bone.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for cooked bone to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-coffee.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for coffee/caffeine to public assets."
+        },
+        {
+          "path": "frontend/public/assets/generated/item-macadamia.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the required generated item icon asset for macadamia nuts to public assets."
+        }
+      ]
+    },
+    {
+      "id": "REQ-28",
+      "summary": "Implement NPC encounters as turn outcomes: Tourist (may drop plain popcorn), Mean Squirrel (chase miss drains energy), Vet (rare restores full meters).",
+      "acceptanceCriteria": [
+        "At least three distinct encounter types exist matching the provided NPCs and their effects.",
+        "Tourist encounter can result in obtaining plain popcorn as a safe item.",
+        "Mean Squirrel encounter can reduce Energy if the player chooses/attempts a chase and fails (or as a defined miss outcome).",
+        "Vet encounter restores Energy and Hydration to full."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/game/encounters.ts",
+          "operation": "create",
+          "description": "Define encounter logic and copy for the three NPC types (Tourist, Mean Squirrel, Vet) including their effects and any player-choice outcomes (e.g., chase attempt)."
+        },
+        {
+          "path": "frontend/src/components/EncounterPanel.tsx",
+          "operation": "create",
+          "description": "Create UI to present encounter outcomes and any required player choice (e.g., chase/leave), integrating with the turn log and meters. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/useGameState.ts",
+          "operation": "modify",
+          "description": "Integrate encounter outcomes into turn generation, including plain popcorn as a safe find (non-toxic) and the Vet’s full restoration effect, plus Mean Squirrel chase miss energy drain."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire EncounterPanel into the Play section flow so encounters are visible and actionable when they occur."
+        }
+      ]
+    },
+    {
+      "id": "REQ-29",
+      "summary": "Add a Locations / Look & Feel guide section describing the five specified locations with visual cues and each Hidden Collectible in clear English and accessible structure.",
+      "acceptanceCriteria": [
+        "Each of the five locations has a short, readable description reflecting the provided visuals and includes its Hidden Collectible name.",
+        "Copy is clearly separated per location and accessible (readable contrast, semantic headings)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Codex.tsx",
+          "operation": "create",
+          "description": "Create a Codex section for Items & NPCs and include a Locations / Look & Feel subsection that lists all five locations with their visual cues and Hidden Collectible. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/locations.ts",
+          "operation": "modify",
+          "description": "Ensure each of the five locations includes the necessary Look & Feel copy and Hidden Collectible name for rendering in the guide and Codex."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the Codex section into the single-page layout with an anchor ID matching TopNav."
+        }
+      ]
+    },
+    {
+      "id": "REQ-30",
+      "summary": "Provide an in-app, text-based example turn for Banff demonstrating arrival, look-around, finding a safe snack, and avoiding a danger item; accessible from How to Play (or tutorial modal).",
+      "acceptanceCriteria": [
+        "The Banff example turn explicitly includes: arriving at Banff, a look-around action, one safe snack found, and one danger item avoided with a “Leave It!” style warning.",
+        "The example is accessible from the UI without needing to play randomly until it appears (i.e., it’s in How to Play / Tutorial)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/HowToPlay.tsx",
+          "operation": "modify",
+          "description": "Add a dedicated, always-visible Banff example turn tutorial block (or a clearly labeled in-section expandable panel) covering arrival, look-around, one safe snack found, and one danger item avoided with a “Leave It!” warning. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/game/tutorialCopy.ts",
+          "operation": "create",
+          "description": "Store the English Banff example-turn script/copy as reusable constants to keep UI components clean and ensure the example is deterministic and always accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-31",
+      "summary": "Update SEO/document metadata and on-page primary heading to match the new game (title + description about Chihuahua exploration across North American pet-friendly locations) with exactly one H1 and logical heading order.",
+      "acceptanceCriteria": [
+        "Document <title> and meta description no longer describe an informational Chihuahua guide and instead describe the game.",
+        "Open Graph title/description are updated to match the game.",
+        "The page contains exactly one H1, and subsequent headings follow a logical order."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update document title, meta description, and Open Graph title/description to describe “The Great North American Chi‑Venture” as a Chihuahua exploration adventure across North American pet-friendly locations (USA/Canada/Mexico)."
+        },
+        {
+          "path": "frontend/src/components/GameHero.tsx",
+          "operation": "modify",
+          "description": "Ensure the page contains exactly one H1 using the exact game title text and that other sections use semantic sub-headings (H2/H3) in a logical order. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure only the hero contains an H1 and all other section headings are rendered as H2/H3 via the existing Section component and local semantic headings."
+        }
+      ]
+    },
+    {
+      "id": "REQ-32",
+      "summary": "Ensure accessibility: keyboard-operable navigation and gameplay actions, keyboard look-around controls, visible focus states, and descriptive alt text for all location/map imagery.",
+      "acceptanceCriteria": [
+        "All core gameplay actions (travel, sniff/dig/beg, collect/use item, restart) are reachable and usable via keyboard.",
+        "The look-around scene can be controlled via keyboard and provides instructions in How to Play.",
+        "All non-decorative images include descriptive alt text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/TopNav.tsx",
+          "operation": "modify",
+          "description": "Confirm/adjust keyboard operability for nav interactions (links/buttons), ARIA labeling for the mobile menu toggle, and ensure selecting a nav item closes the mobile menu."
+        },
+        {
+          "path": "frontend/src/components/MapSelector.tsx",
+          "operation": "modify",
+          "description": "Ensure each of the five location hotspots is keyboard-focusable/operable (e.g., button semantics), and the map image uses descriptive alt text. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/SceneViewer.tsx",
+          "operation": "modify",
+          "description": "Add/verify keyboard controls for panning (left/right), focus management (focusable container), and descriptive alt text for each location scene (non-decorative). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ActionPanel.tsx",
+          "operation": "modify",
+          "description": "Ensure Sniff/Dig/Beg buttons, collect/use actions, and restart controls are all keyboard reachable with clear labels and disabled states when game-over."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add/verify global focus-visible styling for interactive elements (links/buttons/custom controls) to ensure clearly visible focus indicators across the game UI."
+        }
+      ]
+    }
+  ]
+}

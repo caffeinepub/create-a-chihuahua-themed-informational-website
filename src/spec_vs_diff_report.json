@@ -1,0 +1,75 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T20:19:39.434Z",
+  "summary": "Most core game requirements appear implemented: game-first single-page layout, smooth-scroll TopNav with mobile menu, 5-location map selector, draggable/touch/keyboard scene panning, action buttons with turn log, inventory with collect/use/restart, energy/hydration HUD with game-over state, safe vs danger item DB with “LEAVE IT!” warning + penalty, NPC encounters, Codex/HowToPlay content, and updated SEO metadata. Two notable gaps: the exact required title typography (Chi‑Venture vs Chi-Venture) and gameplay support for each location’s Hidden Collectible being actually findable.",
+  "missing_requirements": [
+    {
+      "id": "REQ-21",
+      "requirement": "User-facing game title text exactly uses: “The Great North American Chi‑Venture”.",
+      "reason": "The diff shows the title rendered as “The Great North American Chi-Venture” (standard hyphen) rather than “Chi‑Venture” (special hyphen), so it may not meet the “exactly uses” requirement.",
+      "evidence": [
+        "frontend/src/components/GameHero.tsx",
+        "frontend/index.html"
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "requirement": "Each location displays its provided ‘Hidden Collectible’ as a possible find in gameplay.",
+      "reason": "Locations define a `hiddenCollectible` string and it is displayed in the map/cards and Codex, but the game’s find logic selects from `items` only, and the hidden collectibles are not represented as items nor tied into the find table. As shown, hidden collectibles cannot actually be found/collected via actions.",
+      "evidence": [
+        "frontend/src/game/locations.ts",
+        "frontend/src/game/items.ts",
+        "frontend/src/game/useGameState.ts",
+        "frontend/src/components/MapSelector.tsx",
+        "frontend/src/components/Codex.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "SEO/social metadata references an OG/Twitter image asset (`/assets/generated/chihuahua-hero.dim_1600x900.png`) not listed in the required images.",
+      "reason": "BuildRequest specifies a required set of map/scene/item icons; `chihuahua-hero.dim_1600x900.png` is not among them, yet is used in metadata.",
+      "evidence": [
+        "frontend/index.html"
+      ]
+    },
+    {
+      "description": "Hero background references a pawprint pattern asset (`pawprint-pattern.dim_1024x1024.png`) not listed in the required images.",
+      "reason": "The BuildRequest’s required images list does not include this pattern asset, but the UI references it for the hero background.",
+      "evidence": [
+        "frontend/src/components/GameHero.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/ActionPanel.tsx",
+    "frontend/src/components/Codex.tsx",
+    "frontend/src/components/FAQ.tsx",
+    "frontend/src/components/Gallery.tsx",
+    "frontend/src/components/GameHUD.tsx",
+    "frontend/src/components/GameHero.tsx",
+    "frontend/src/components/GameOverPanel.tsx",
+    "frontend/src/components/Hero.tsx",
+    "frontend/src/components/HowToPlay.tsx",
+    "frontend/src/components/InventoryPanel.tsx",
+    "frontend/src/components/ItemCard.tsx",
+    "frontend/src/components/LightboxModal.tsx",
+    "frontend/src/components/MapSelector.tsx",
+    "frontend/src/components/Resources.tsx",
+    "frontend/src/components/SceneViewer.tsx",
+    "frontend/src/components/TopNav.tsx",
+    "frontend/src/components/TurnLog.tsx",
+    "frontend/src/game/encounters.ts",
+    "frontend/src/game/items.ts",
+    "frontend/src/game/locations.ts",
+    "frontend/src/game/tutorialCopy.ts",
+    "frontend/src/game/useGameState.ts",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

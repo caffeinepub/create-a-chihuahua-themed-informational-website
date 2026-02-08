@@ -1,0 +1,248 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-replace-the-current-informational-single-page-chihuahua-website-experience-with-a-game-first-single-page-experience-titled-the-great-north-american-chi-venture-using-the-user-s-provided-north-america-only-concept-usa-canada-mexico-and-showing-clear-in-game-instructions-plus-a-primary-call-to-action-to-start-playing",
+      "featureTitle": "Replace the current informational single-page Chihuahua website experience with a game-first single-page experience titled “The Great North American Chi‑Venture”, using the user’s provided North America-only concept (USA/Canada/Mexico) and showing clear in-game instructions plus a primary call-to-action to start playing.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GameHero.tsx",
+        "frontend/src/game/useGameState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-21"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-top-navigation-topnav-and-page-section-structure-to-match-the-game-layout-including-smooth-scrolling-anchors-and-a-responsive-mobile-menu-include-nav-items-appropriate-for-the-game-such-as-play-how-to-play-locations-map-inventory-and-codex-items-npcs",
+      "featureTitle": "Update the top navigation (TopNav) and page section structure to match the game layout, including smooth-scrolling anchors and a responsive mobile menu. Include nav items appropriate for the game such as: Play, How to Play, Locations (Map), Inventory, and Codex (Items & NPCs).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TopNav.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-paw-sitioning-navigation-system-in-the-play-section-a-stylized-north-america-map-ui-that-lets-the-player-select-a-destination-from-the-five-specified-pet-friendly-hotspots-central-park-nyc-banff-national-park-parque-m-xico-carmel-beach-key-west",
+      "featureTitle": "Implement the “Paw-sitioning” navigation system in the Play section: a stylized North America map UI that lets the player select a destination from the five specified pet-friendly hotspots (Central Park NYC; Banff National Park; Parque México; Carmel Beach; Key West).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/MapSelector.tsx",
+        "frontend/src/game/locations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-23"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-street-view-like-look-around-scene-for-the-current-location-using-a-2d-panoramic-scene-viewer-with-360-panning-controls-mouse-touch-drag-keyboard-presented-from-a-first-person-ankle-biting-chihuahua-perspective",
+      "featureTitle": "Implement a Street View-like “look around” scene for the current location using a 2D panoramic/scene viewer with 360° panning controls (mouse/touch drag + keyboard), presented from a first-person “ankle-biting” Chihuahua perspective.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/HowToPlay.tsx",
+        "frontend/src/components/SceneViewer.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-scavenging-inventory-loop-provide-actions-sniff-dig-and-beg-that-generate-a-turn-result-describing-what-was-found-at-the-current-location-and-allow-collecting-items-into-a-doggy-bag-inventory-ui",
+      "featureTitle": "Add the scavenging & inventory loop: provide actions “Sniff”, “Dig”, and “Beg” that generate a turn result describing what was found at the current location and allow collecting items into a “Doggy Bag” inventory UI.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ActionPanel.tsx",
+        "frontend/src/components/InventoryPanel.tsx",
+        "frontend/src/components/TurnLog.tsx",
+        "frontend/src/game/useGameState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-25"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-survival-systems-energy-and-hydration-meters-that-decrease-with-travel-and-actions-and-can-be-restored-by-safe-foods-and-water-sources-show-a-clear-too-tired-dehydrated-failure-state-and-a-way-to-restart",
+      "featureTitle": "Implement survival systems: Energy and Hydration meters that decrease with travel and actions, and can be restored by safe foods and water sources. Show a clear “too tired/dehydrated” failure state and a way to restart.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/GameHUD.tsx",
+        "frontend/src/components/GameOverPanel.tsx",
+        "frontend/src/game/useGameState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-26"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-implement-the-item-database-with-strict-safe-vs-toxic-rules-exactly-using-the-provided-lists-toxic-danger-items-must-trigger-a-leave-it-warning-and-apply-an-energy-penalty-and-must-not-be-added-to-inventory-as-consumable-food",
+      "featureTitle": "Define and implement the item database with strict safe-vs-toxic rules exactly using the provided lists. Toxic/danger items must trigger a “Leave It!” warning and apply an energy penalty (and must not be added to inventory as consumable food).",
+      "files": [
+        "frontend/src/components/ItemCard.tsx",
+        "frontend/src/game/items.ts",
+        "frontend/src/game/useGameState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-27"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-npc-encounters-as-turn-outcomes-the-tourist-may-drop-plain-popcorn-as-a-safe-find-the-mean-squirrel-chase-attempt-can-drain-energy-if-you-miss-and-the-vet-rare-restores-full-health",
+      "featureTitle": "Implement NPC encounters as turn outcomes: The Tourist (may drop plain popcorn as a safe find), The Mean Squirrel (chase attempt can drain energy if you miss), and The Vet (rare, restores full health).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/game/encounters.ts",
+        "frontend/src/game/useGameState.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-28"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-locations-look-feel-how-to-play-or-codex-section-that-describes-the-five-specified-locations-with-the-provided-visual-cues-and-hidden-collectible-for-each-in-clear-english-as-part-of-the-in-app-game-guide",
+      "featureTitle": "Add a “Locations / Look & Feel” (How to Play or Codex) section that describes the five specified locations with the provided visual cues and hidden collectible for each, in clear English as part of the in-app game guide.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Codex.tsx",
+        "frontend/src/game/locations.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-29"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-include-an-in-app-text-based-example-turn-for-banff-that-demonstrates-arriving-at-banff-looking-around-finding-a-safe-snack-and-avoiding-a-danger-item-the-example-must-be-viewable-from-the-how-to-play-section-or-a-tutorial-modal-in-english",
+      "featureTitle": "Include an in-app, text-based example turn for Banff that demonstrates: arriving at Banff, looking around, finding a safe snack, and avoiding a danger item. The example must be viewable from the How to Play section (or a tutorial modal) in English.",
+      "files": [
+        "frontend/src/components/HowToPlay.tsx",
+        "frontend/src/game/tutorialCopy.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-30"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-seo-document-metadata-frontend-index-html-and-on-page-primary-heading-to-match-the-new-game-experience-title-description-mentioning-a-chihuahua-exploration-adventure-across-north-american-pet-friendly-locations-maintain-a-single-h1-and-semantic-heading-order",
+      "featureTitle": "Update SEO/document metadata (frontend/index.html) and on-page primary heading to match the new game experience (title + description mentioning a Chihuahua exploration adventure across North American pet-friendly locations). Maintain a single H1 and semantic heading order.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/GameHero.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-31"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-accessibility-for-the-game-ui-keyboard-operable-navigation-keyboard-operable-look-around-controls-focus-visible-states-and-descriptive-alt-text-for-all-location-map-imagery",
+      "featureTitle": "Ensure accessibility for the game UI: keyboard-operable navigation, keyboard-operable look-around controls, focus-visible states, and descriptive alt text for all location/map imagery.",
+      "files": [
+        "frontend/src/components/ActionPanel.tsx",
+        "frontend/src/components/MapSelector.tsx",
+        "frontend/src/components/SceneViewer.tsx",
+        "frontend/src/components/TopNav.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-32"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

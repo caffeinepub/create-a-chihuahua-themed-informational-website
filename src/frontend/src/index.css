@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm adventure palette - light mode */
+    --background: oklch(98% 0.01 85);
+    --foreground: oklch(20% 0.02 85);
+    --card: oklch(100% 0 0);
+    --card-foreground: oklch(20% 0.02 85);
+    --popover: oklch(100% 0 0);
+    --popover-foreground: oklch(20% 0.02 85);
+    --primary: oklch(55% 0.18 35);
+    --primary-foreground: oklch(98% 0.01 85);
+    --secondary: oklch(75% 0.08 85);
+    --secondary-foreground: oklch(20% 0.02 85);
+    --muted: oklch(92% 0.02 85);
+    --muted-foreground: oklch(45% 0.02 85);
+    --accent: oklch(88% 0.06 85);
+    --accent-foreground: oklch(20% 0.02 85);
+    --destructive: oklch(55% 0.22 25);
+    --destructive-foreground: oklch(98% 0.01 85);
+    --border: oklch(88% 0.02 85);
+    --input: oklch(88% 0.02 85);
+    --ring: oklch(55% 0.18 35);
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Warm adventure palette - dark mode */
+    --background: oklch(18% 0.02 85);
+    --foreground: oklch(95% 0.01 85);
+    --card: oklch(22% 0.02 85);
+    --card-foreground: oklch(95% 0.01 85);
+    --popover: oklch(22% 0.02 85);
+    --popover-foreground: oklch(95% 0.01 85);
+    --primary: oklch(65% 0.18 35);
+    --primary-foreground: oklch(18% 0.02 85);
+    --secondary: oklch(35% 0.08 85);
+    --secondary-foreground: oklch(95% 0.01 85);
+    --muted: oklch(28% 0.02 85);
+    --muted-foreground: oklch(65% 0.02 85);
+    --accent: oklch(32% 0.06 85);
+    --accent-foreground: oklch(95% 0.01 85);
+    --destructive: oklch(60% 0.22 25);
+    --destructive-foreground: oklch(95% 0.01 85);
+    --border: oklch(32% 0.02 85);
+    --input: oklch(32% 0.02 85);
+    --ring: oklch(65% 0.18 35);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-muted;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary/70;
+}
